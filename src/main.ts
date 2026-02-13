@@ -1,14 +1,13 @@
 // noinspection PointlessArithmeticExpressionJS
 
 import {assert, Procedure, Progress, unitValue, UUID} from "@opendaw/lib-std"
-import {PPQN} from "@opendaw/lib-dsp"
+import {AudioData, PPQN} from "@opendaw/lib-dsp"
 import {Promises} from "@opendaw/lib-runtime"
-import {AudioData, SampleMetaData, SoundfontMetaData} from "@opendaw/studio-adapters"
+import {InstrumentFactories, SampleMetaData, SoundfontMetaData} from "@opendaw/studio-adapters"
 import {
     AudioWorklets,
-    DefaultSampleLoaderManager,
     DefaultSoundfontLoaderManager,
-    InstrumentFactories,
+    GlobalSampleLoaderManager,
     OpenSampleAPI,
     OpenSoundfontAPI,
     Project,
@@ -18,9 +17,11 @@ import {testFeatures} from "./features"
 
 import WorkersUrl from "@opendaw/studio-core/workers-main.js?worker&url"
 import WorkletsUrl from "@opendaw/studio-core/processors.js?url"
+import {OPENDAW_SDK_VERSION} from "@opendaw/studio-sdk"
 
 (async () => {
     console.debug("openDAW -> headless")
+    console.debug("openDAW SDK", OPENDAW_SDK_VERSION)
     console.debug("WorkersUrl", WorkersUrl)
     console.debug("WorkletsUrl", WorkletsUrl)
     assert(crossOriginIsolated, "window must be crossOriginIsolated")
@@ -47,9 +48,9 @@ import WorkletsUrl from "@opendaw/studio-core/processors.js?url"
     }
     {
         const {Quarter, Bar, SemiQuaver} = PPQN
-        const sampleManager = new DefaultSampleLoaderManager({
+        const sampleManager = new GlobalSampleLoaderManager({
             fetch: async (uuid: UUID.Bytes, progress: Procedure<unitValue>): Promise<[AudioData, SampleMetaData]> =>
-                OpenSampleAPI.get().load(audioContext, uuid, progress)
+                OpenSampleAPI.get().load(uuid, progress)
         })
         const soundfontManager = new DefaultSoundfontLoaderManager({
             fetch: async (uuid: UUID.Bytes, progress: Progress.Handler): Promise<[ArrayBuffer, SoundfontMetaData]> =>
