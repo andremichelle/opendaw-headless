@@ -12,7 +12,7 @@
     ],
     "jsx": "react",
     "jsxFactory": "createElement",
-    "jsxFragmentFactory": "Fragment",
+    "jsxFragmentFactory": "Frag",
     "sourceMap": true,
     "resolveJsonModule": true,
     "noEmit": true,

@@ -1,0 +1,184 @@
+// openDAW headless — minimal telemetry UI
+@use "sass:color";
+
+$bg: #0b0d10;
+$panel: #14181d;
+$panel-border: #232a31;
+$text: #e6edf3;
+$muted: #7d8896;
+$accent: #4cc2ff;
+$good: #57d38c;
+$idle: #7d8896;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 0%, color.adjust($bg, $lightness: 4%), $bg 60%);
+  color: $text;
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, "Menlo", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.panel {
+  width: min(420px, 100%);
+  padding: 1.75rem;
+  background: $panel;
+  border: 1px solid $panel-border;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.panel__version {
+  font-size: 0.7rem;
+  color: $muted;
+}
+
+// The document status line (booting… / loading… / playing…)
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 0.85rem;
+  background: color.adjust($panel, $lightness: -3%);
+  border: 1px solid $panel-border;
+  border-radius: 9px;
+  font-size: 0.85rem;
+
+  &::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $idle;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  &[data-state="ready"]::before,
+  &[data-state="playing"]::before {
+    background: $good;
+    animation: pulse 1.6s ease-out infinite;
+    color: $good;
+  }
+
+  &[data-state="error"]::before {
+    background: #ff5d5d;
+    color: #ff5d5d;
+  }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(87, 211, 140, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(87, 211, 140, 0); }
+}
+
+// Engine telemetry — a two-column grid table
+.telemetry {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px;
+  background: $panel-border;
+  border: 1px solid $panel-border;
+  border-radius: 9px;
+  overflow: hidden;
+
+  &__label,
+  &__value {
+    padding: 0.55rem 0.85rem;
+    background: $panel;
+    font-size: 0.8rem;
+  }
+
+  &__label {
+    color: $muted;
+  }
+
+  &__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: $text;
+  }
+}
+
+// Transport controls
+.transport {
+  margin-top: 1rem;
+}
+
+.transport__row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.transport__btn {
+  flex: 1;
+  padding: 0.6rem 0;
+  background: color.adjust($panel, $lightness: -3%);
+  border: 1px solid $panel-border;
+  border-radius: 9px;
+  color: $text;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+
+  &:hover {
+    background: color.adjust($panel, $lightness: 3%);
+    border-color: color.adjust($panel-border, $lightness: 8%);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--play.is-active {
+    color: $good;
+    border-color: color.adjust($good, $lightness: -20%);
+  }
+}
+
+.panel__credit {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: $muted;
+
+  a {
+    color: $accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

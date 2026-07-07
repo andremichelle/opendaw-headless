@@ -41,6 +41,12 @@ const wasmEngineAssets = (): Plugin => {
 }
 
 export default defineConfig({
+    // openDAW's lib-jsx uses its own `createElement` factory (see tsconfig jsxFactory); mirror it here so
+    // esbuild transforms .tsx the same way. `Frag` is lib-jsx's fragment helper.
+    esbuild: {
+        jsxFactory: "createElement",
+        jsxFragment: "Frag"
+    },
     resolve: {
         alias: [
             {find: "@", replacement: resolve(__dirname, "./src")}
