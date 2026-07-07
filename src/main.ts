@@ -6,7 +6,7 @@ import {Promises} from "@opendaw/lib-runtime"
 import {InstrumentFactories, SampleMetaData, SoundfontMetaData} from "@opendaw/studio-adapters"
 import {
     AudioWorklets,
-    DefaultSoundfontLoaderManager,
+    GlobalSoundfontLoaderManager,
     GlobalSampleLoaderManager,
     OpenSampleAPI,
     OpenSoundfontAPI,
@@ -18,6 +18,9 @@ import {testFeatures} from "./features"
 import WorkersUrl from "@opendaw/studio-core/workers-main.js?worker&url"
 import WorkletsUrl from "@opendaw/studio-core/processors.js?url"
 import {OPENDAW_SDK_VERSION} from "@opendaw/studio-sdk"
+import {WasmEngine} from "@opendaw/studio-core-wasm"
+import WasmProcessorUrl from "@opendaw/studio-core-wasm/wasm-processor.js?url"
+import WasmOfflineWorkerUrl from "@opendaw/studio-core-wasm/wasm-offline-worker.js?worker&url"
 
 (async () => {
     console.debug("openDAW -> headless")
@@ -46,13 +49,23 @@ import {OPENDAW_SDK_VERSION} from "@opendaw/studio-sdk"
             return
         }
     }
+    // Install the WASM engine (the default) and compile its modules before any project boots its worklet.
+    WasmEngine.install({
+        processorUrl: WasmProcessorUrl,
+        offlineWorkerUrl: WasmOfflineWorkerUrl,
+        wasmUrl: "" // the vite dev middleware serves /wasm/engine.wasm + /wasm/plugins/*.wasm
+    })
+    {
+        const ready = await WasmEngine.ensureReady(audioContext)
+        console.debug(`WASM engine ${ready ? "active" : "unavailable — TypeScript engine"}`)
+    }
     {
         const {Quarter, Bar, SemiQuaver} = PPQN
         const sampleManager = new GlobalSampleLoaderManager({
             fetch: async (uuid: UUID.Bytes, progress: Procedure<unitValue>): Promise<[AudioData, SampleMetaData]> =>
                 OpenSampleAPI.get().load(uuid, progress)
         })
-        const soundfontManager = new DefaultSoundfontLoaderManager({
+        const soundfontManager = new GlobalSoundfontLoaderManager({
             fetch: async (uuid: UUID.Bytes, progress: Progress.Handler): Promise<[ArrayBuffer, SoundfontMetaData]> =>
                 OpenSoundfontAPI.get().load(uuid, progress)
         })
@@ -63,7 +76,7 @@ import {OPENDAW_SDK_VERSION} from "@opendaw/studio-sdk"
         project.engine.play()
         const {editing, api} = project
         editing.modify(() => {
-            const {audioUnitBox, trackBox} = api.createInstrument(InstrumentFactories.Nano)
+            const {audioUnitBox, trackBox} = api.createInstrument(InstrumentFactories.Vaporisateur)
             audioUnitBox.volume.setValue(-6)
             const noteRegionBox = api.createNoteRegion({
                 trackBox,

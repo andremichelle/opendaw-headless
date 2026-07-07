@@ -8,8 +8,41 @@
   },
   "dependencies": {
     "@types/node": "^22.15.18",
-    "@opendaw/studio-sdk": "^0.0.107",
-    "vite-plugin-cross-origin-isolation": "^0.1.6"
+    "vite-plugin-cross-origin-isolation": "^0.1.6",
+    "@opendaw/lib-std": "file:.sdk/opendaw-lib-std-0.0.78.tgz",
+    "@opendaw/lib-box": "file:.sdk/opendaw-lib-box-0.0.86.tgz",
+    "@opendaw/lib-dom": "file:.sdk/opendaw-lib-dom-0.0.83.tgz",
+    "@opendaw/lib-dsp": "file:.sdk/opendaw-lib-dsp-0.0.84.tgz",
+    "@opendaw/lib-fusion": "file:.sdk/opendaw-lib-fusion-0.0.94.tgz",
+    "@opendaw/lib-jsx": "file:.sdk/opendaw-lib-jsx-0.0.83.tgz",
+    "@opendaw/lib-midi": "file:.sdk/opendaw-lib-midi-0.0.66.tgz",
+    "@opendaw/lib-runtime": "file:.sdk/opendaw-lib-runtime-0.0.79.tgz",
+    "@opendaw/lib-xml": "file:.sdk/opendaw-lib-xml-0.0.64.tgz",
+    "@opendaw/lib-dawproject": "file:.sdk/opendaw-lib-dawproject-0.0.70.tgz",
+    "@opendaw/studio-enums": "file:.sdk/opendaw-studio-enums-0.0.77.tgz",
+    "@opendaw/studio-boxes": "file:.sdk/opendaw-studio-boxes-0.0.94.tgz",
+    "@opendaw/studio-adapters": "file:.sdk/opendaw-studio-adapters-0.0.116.tgz",
+    "@opendaw/studio-core": "file:.sdk/opendaw-studio-core-0.0.152.tgz",
+    "@opendaw/studio-core-wasm": "file:.sdk/opendaw-studio-core-wasm-0.0.1.tgz",
+    "@opendaw/studio-sdk": "file:.sdk/opendaw-studio-sdk-0.0.154.tgz"
+  },
+  "overrides": {
+    "@opendaw/lib-std": "file:.sdk/opendaw-lib-std-0.0.78.tgz",
+    "@opendaw/lib-box": "file:.sdk/opendaw-lib-box-0.0.86.tgz",
+    "@opendaw/lib-dom": "file:.sdk/opendaw-lib-dom-0.0.83.tgz",
+    "@opendaw/lib-dsp": "file:.sdk/opendaw-lib-dsp-0.0.84.tgz",
+    "@opendaw/lib-fusion": "file:.sdk/opendaw-lib-fusion-0.0.94.tgz",
+    "@opendaw/lib-jsx": "file:.sdk/opendaw-lib-jsx-0.0.83.tgz",
+    "@opendaw/lib-midi": "file:.sdk/opendaw-lib-midi-0.0.66.tgz",
+    "@opendaw/lib-runtime": "file:.sdk/opendaw-lib-runtime-0.0.79.tgz",
+    "@opendaw/lib-xml": "file:.sdk/opendaw-lib-xml-0.0.64.tgz",
+    "@opendaw/lib-dawproject": "file:.sdk/opendaw-lib-dawproject-0.0.70.tgz",
+    "@opendaw/studio-enums": "file:.sdk/opendaw-studio-enums-0.0.77.tgz",
+    "@opendaw/studio-boxes": "file:.sdk/opendaw-studio-boxes-0.0.94.tgz",
+    "@opendaw/studio-adapters": "file:.sdk/opendaw-studio-adapters-0.0.116.tgz",
+    "@opendaw/studio-core": "file:.sdk/opendaw-studio-core-0.0.152.tgz",
+    "@opendaw/studio-core-wasm": "file:.sdk/opendaw-studio-core-wasm-0.0.1.tgz",
+    "@opendaw/studio-sdk": "file:.sdk/opendaw-studio-sdk-0.0.154.tgz"
   },
   "devDependencies": {
     "vite": "^7.1.12"
