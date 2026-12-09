@@ -7,9 +7,8 @@
     "build": "vite build --mode production"
   },
   "dependencies": {
-    "@opendaw/studio-sdk": "0.0.157",
-    "@types/node": "^22.15.18",
-    "vite-plugin-cross-origin-isolation": "^0.1.6"
+    "@opendaw/studio-sdk": "0.1.1",
+    "@types/node": "^22.15.18"
   },
   "devDependencies": {
     "sass": "^1.101.0",
